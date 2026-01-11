@@ -1,0 +1,469 @@
+# WGO Front 프로젝트 Cursor 규칙
+
+## 프로젝트 개요
+- React 18 + Vite 기반 프론트엔드 프로젝트
+- 함수형 컴포넌트 및 Hooks 사용
+- 한국어 주석 및 문서 작성
+
+## 코딩 스타일
+
+### React 컴포넌트
+- 함수형 컴포넌트만 사용 (클래스 컴포넌트 사용 금지)
+- 컴포넌트명은 PascalCase 사용
+- 파일명은 컴포넌트명과 일치시킴 (예: `App.jsx`)
+- `export default` 사용
+
+### Hooks 사용
+- `useState`, `useEffect` 등 React Hooks 적극 활용
+- 커스텀 훅은 `use` 접두사 사용 (예: `useCustomHook`)
+
+### 코드 스타일
+- JSX에서 className 사용 (class 아님)
+- 화살표 함수 또는 함수 선언문 사용
+- const 사용 우선, 필요시에만 let 사용
+- 불필요한 var 사용 금지
+
+### 파일 구조
+- 컴포넌트는 `src/components/` 디렉토리에 배치
+- 유틸리티 함수는 `src/utils/` 디렉토리에 배치
+- 스타일 파일은 컴포넌트와 같은 디렉토리 또는 `src/styles/`에 배치
+- 각 컴포넌트는 자체 CSS 파일을 가질 수 있음
+
+### 네이밍 규칙
+- 컴포넌트: PascalCase (예: `UserProfile`)
+- 함수/변수: camelCase (예: `handleClick`, `userName`)
+- 상수: UPPER_SNAKE_CASE (예: `API_BASE_URL`)
+- 파일명: 컴포넌트는 PascalCase, 유틸은 camelCase
+
+### 주석 및 문서
+- 한국어로 주석 작성
+- 복잡한 로직은 주석으로 설명
+- 컴포넌트 상단에 간단한 설명 주석 추가 권장
+
+### 상태 관리
+- 간단한 상태는 `useState` 사용
+- 복잡한 상태는 `useReducer` 고려
+- 전역 상태가 필요하면 Context API 또는 상태 관리 라이브러리 사용
+
+### 성능 최적화
+- 불필요한 리렌더링 방지를 위해 `React.memo` 고려
+- 큰 리스트는 가상화(virtualization) 고려
+- 이미지 최적화 및 lazy loading 고려
+
+### 에러 처리
+- 에러 바운더리 구현 고려
+- 사용자 친화적인 에러 메시지 제공
+- 개발 환경에서는 상세한 에러 정보 표시
+
+### 접근성
+- 시맨틱 HTML 사용
+- 키보드 네비게이션 지원
+- ARIA 속성 적절히 사용
+
+### 테스트
+- 컴포넌트 테스트 작성 권장
+- 테스트 파일은 `*.test.jsx` 또는 `*.spec.jsx` 형식
+
+## 금지 사항
+- 클래스 컴포넌트 사용 금지
+- `any` 타입 남용 금지 (TypeScript 사용 시)
+- 인라인 스타일 남용 금지
+- 하드코딩된 값 사용 지양 (상수로 분리)
+- console.log 프로덕션 코드에 남기지 않기
+
+## Vite 관련
+- Vite의 HMR 기능 활용
+- 환경 변수는 `.env` 파일 사용
+- 빌드 최적화 설정 확인
+
+## Git 커밋
+- 의미 있는 커밋 메시지 작성
+- 작은 단위로 자주 커밋
+- 한국어 커밋 메시지 허용
+
+## 컴포넌트 설계 원칙 (shadcn 스타일)
+
+### 핵심 원칙
+- **Open Code**: 컴포넌트 코드를 직접 수정 가능하도록 설계
+- **Composition**: 모든 컴포넌트가 공통된 composable 인터페이스를 사용
+- **Distribution**: 플랫 파일 구조로 컴포넌트 배포
+- **Beautiful Defaults**: 잘 선택된 기본 스타일 제공
+- **AI-Ready**: LLM이 읽고 이해하기 쉬운 코드 구조
+
+### 컴포넌트 구조
+- 각 컴포넌트는 `src/components/ui/` 디렉토리에 배치
+- 컴포넌트 파일명은 kebab-case 사용 (예: `button.jsx`, `alert-dialog.jsx`)
+- 각 컴포넌트는 자체 디렉토리를 가질 수 있음 (예: `src/components/ui/button/Button.jsx`)
+- 컴포넌트와 관련 유틸리티는 같은 디렉토리에 배치
+
+### 컴포넌트별 규칙
+
+#### Button (버튼)
+- `variant` prop으로 스타일 변형 지원 (default, destructive, outline, secondary, ghost, link)
+- `size` prop으로 크기 조절 (default, sm, lg, icon)
+- `asChild` 패턴 지원 (Radix UI 스타일)
+- 접근성: 키보드 네비게이션 및 ARIA 속성 필수
+- 로딩 상태는 `disabled` prop과 함께 사용
+
+#### Input (입력)
+- `type` prop으로 다양한 입력 타입 지원
+- `error` 상태는 `aria-invalid`와 함께 표시
+- 라벨은 항상 `Label` 컴포넌트와 함께 사용
+- 플레이스홀더는 힌트용으로만 사용, 라벨로 대체 불가
+
+#### Form (폼)
+- `react-hook-form` 또는 유사한 라이브러리와 통합 가능하도록 설계
+- 각 필드는 `Field` 컴포넌트로 래핑
+- 에러 메시지는 필드 하단에 표시
+- 제출 버튼은 로딩 상태 표시 필수
+
+#### Dialog (다이얼로그)
+- 모달 오버레이와 콘텐츠로 구성
+- ESC 키로 닫기 지원
+- 포커스 트랩 구현 필수
+- `open` prop으로 제어 가능한 상태 관리
+
+#### Card (카드)
+- `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`로 구성
+- 시맨틱 HTML 구조 유지
+- 재사용 가능한 섹션 컴포넌트로 분리
+
+#### Table (테이블)
+- `TableHeader`, `TableBody`, `TableRow`, `TableHead`, `TableCell`로 구성
+- 정렬 기능은 별도 컴포넌트로 분리
+- 접근성: `scope` 속성과 `aria-label` 사용
+- 가상화는 큰 데이터셋에만 적용
+
+#### Select (선택)
+- 드롭다운 메뉴 패턴 사용
+- 키보드 네비게이션 필수 (Arrow keys, Enter, Escape)
+- 검색 가능한 경우 `Combobox` 컴포넌트 사용 고려
+- 다중 선택은 `multiple` prop으로 지원
+
+#### Toast (토스트)
+- 포지셔닝은 상단 우측 기본값
+- 자동 닫기 시간은 5초 기본값
+- 액션 버튼 포함 가능
+- 접근성: `role="status"` 및 `aria-live` 사용
+
+#### Alert (알림)
+- `variant`로 타입 구분 (default, destructive)
+- 아이콘은 선택적이지만 권장
+- 중요한 정보는 Alert Dialog 사용 고려
+
+#### Tabs (탭)
+- `TabsList`, `TabsTrigger`, `TabsContent`로 구성
+- 키보드 네비게이션 (Arrow keys)
+- `value` prop으로 활성 탭 제어
+- 접근성: `aria-selected` 및 `role` 속성 사용
+
+#### Dropdown Menu (드롭다운 메뉴)
+- `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuItem`로 구성
+- 포지셔닝은 자동 조정
+- 키보드 네비게이션 필수
+- 구분선은 `DropdownMenuSeparator` 사용
+
+#### Popover (팝오버)
+- 클릭 또는 호버로 트리거
+- 포지셔닝은 자동 조정
+- 외부 클릭 시 닫기 지원
+- 접근성: `aria-describedby` 사용
+
+#### Tooltip (툴팁)
+- 호버 또는 포커스 시 표시
+- 짧은 설명만 포함 (1-2줄)
+- 접근성: `aria-label` 또는 `aria-describedby` 사용
+
+#### Checkbox (체크박스)
+- `checked` prop으로 제어
+- `indeterminate` 상태 지원
+- 라벨과 함께 사용 시 `Label` 컴포넌트 사용
+- 접근성: `aria-checked` 사용
+
+#### Radio Group (라디오 그룹)
+- `RadioGroup`, `RadioGroupItem`로 구성
+- 그룹 내 단일 선택만 허용
+- 접근성: `role="radiogroup"` 및 `aria-checked` 사용
+
+#### Switch (스위치)
+- 토글 상태 표시
+- `checked` prop으로 제어
+- 라벨과 함께 사용 권장
+- 접근성: `role="switch"` 및 `aria-checked` 사용
+
+#### Slider (슬라이더)
+- 범위 값 입력
+- `min`, `max`, `step` prop 필수
+- 접근성: `aria-valuemin`, `aria-valuemax`, `aria-valuenow` 사용
+- 키보드 네비게이션 지원 (Arrow keys)
+
+#### Progress (진행률)
+- `value` prop으로 진행률 표시 (0-100)
+- `indeterminate` 상태 지원
+- 접근성: `aria-valuenow` 및 `aria-valuemin`, `aria-valuemax` 사용
+
+#### Skeleton (스켈레톤)
+- 로딩 상태 표시용
+- 실제 콘텐츠 크기와 일치하도록 설계
+- 애니메이션은 부드럽고 눈에 피로하지 않게
+
+#### Badge (배지)
+- 작은 라벨이나 상태 표시용
+- `variant`로 스타일 구분 (default, secondary, destructive, outline)
+- 아이콘과 함께 사용 가능
+
+#### Avatar (아바타)
+- 이미지, 이니셜, 아이콘 지원
+- `fallback` prop으로 대체 콘텐츠 제공
+- 접근성: `alt` 또는 `aria-label` 사용
+
+#### Separator (구분선)
+- 섹션 구분용
+- 수평/수직 방향 지원
+- 접근성: `role="separator"` 사용
+
+#### Scroll Area (스크롤 영역)
+- 커스텀 스크롤바 스타일링
+- 네이티브 스크롤 동작 유지
+- 접근성: 키보드 스크롤 지원
+
+#### Accordion (아코디언)
+- 접을 수 있는 콘텐츠 섹션
+- `AccordionItem`, `AccordionTrigger`, `AccordionContent`로 구성
+- 접근성: `aria-expanded` 및 키보드 네비게이션
+
+#### Calendar (캘린더)
+- 날짜 선택용
+- `date-fns` 또는 유사한 라이브러리와 통합
+- 접근성: `aria-label` 및 키보드 네비게이션
+
+#### Date Picker (날짜 선택기)
+- `Calendar`와 `Popover` 조합
+- 날짜 범위 선택 지원
+- 접근성: 키보드 네비게이션 및 포커스 관리
+
+#### Command (명령 팔레트)
+- 검색 가능한 명령 목록
+- 키보드 네비게이션 필수
+- 필터링 및 그룹화 지원
+- 접근성: `role="combobox"` 및 `aria-expanded` 사용
+
+#### Sheet (시트)
+- 사이드에서 슬라이드되는 패널
+- `SheetTrigger`, `SheetContent`, `SheetHeader`, `SheetFooter`로 구성
+- 포지셔닝: left, right, top, bottom 지원
+- 접근성: 포커스 트랩 및 ESC 키 지원
+
+#### Drawer (서랍)
+- 모바일 친화적인 시트 대안
+- 하단에서 슬라이드되는 패널
+- 터치 제스처 지원
+
+#### Navigation Menu (네비게이션 메뉴)
+- 복잡한 네비게이션 구조
+- 드롭다운 및 메가 메뉴 지원
+- 키보드 네비게이션 필수
+- 접근성: `role="navigation"` 및 ARIA 속성
+
+#### Breadcrumb (브레드크럼)
+- 네비게이션 경로 표시
+- `BreadcrumbList`, `BreadcrumbItem`, `BreadcrumbLink`로 구성
+- 접근성: `aria-label` 및 `aria-current` 사용
+
+#### Pagination (페이지네이션)
+- 페이지 번호 및 네비게이션 버튼
+- `PaginationContent`, `PaginationItem`, `PaginationLink`로 구성
+- 접근성: `aria-label` 및 현재 페이지 표시
+
+#### Carousel (캐러셀)
+- 슬라이드 쇼 컴포넌트
+- 자동 재생 옵션
+- 키보드 네비게이션 지원
+- 접근성: `aria-label` 및 포커스 관리
+
+#### Resizable (크기 조절)
+- 패널 크기 조절 가능
+- 드래그 핸들 제공
+- 최소/최대 크기 제한
+- 접근성: 키보드 조절 옵션 제공
+
+#### Toggle (토글)
+- 단일 상태 토글 버튼
+- `pressed` prop으로 상태 제어
+- 접근성: `aria-pressed` 사용
+
+#### Toggle Group (토글 그룹)
+- 여러 토글 버튼 그룹
+- 단일 또는 다중 선택 모드
+- 접근성: `role="group"` 및 `aria-pressed` 사용
+
+#### Context Menu (컨텍스트 메뉴)
+- 우클릭 메뉴
+- `ContextMenuTrigger`, `ContextMenuContent`, `ContextMenuItem`로 구성
+- 키보드 단축키 표시 지원
+- 접근성: `role="menu"` 및 키보드 네비게이션
+
+#### Hover Card (호버 카드)
+- 호버 시 추가 정보 표시
+- `Popover`와 유사하지만 호버 트리거
+- 접근성: 키보드 포커스 시에도 표시
+
+#### Menubar (메뉴바)
+- 애플리케이션 메뉴바
+- 여러 메뉴 항목 그룹
+- 키보드 네비게이션 필수
+- 접근성: `role="menubar"` 및 ARIA 속성
+
+#### Sonner (토스트 알림)
+- 고급 토스트 알림 시스템
+- 다양한 위치 및 스타일 지원
+- 액션 버튼 및 프로그레스 표시
+- 접근성: `role="status"` 및 `aria-live` 사용
+
+#### Chart (차트)
+- 데이터 시각화 컴포넌트
+- `recharts` 또는 유사한 라이브러리와 통합
+- 접근성: `aria-label` 및 데이터 테이블 제공
+
+#### Data Table (데이터 테이블)
+- 정렬, 필터링, 페이지네이션 지원
+- `Table` 컴포넌트 기반
+- 접근성: 키보드 네비게이션 및 ARIA 속성
+
+#### Combobox (콤보박스)
+- 검색 가능한 선택 컴포넌트
+- `Command`와 `Popover` 조합
+- 접근성: `role="combobox"` 및 키보드 네비게이션
+
+#### Input OTP (OTP 입력)
+- 일회용 비밀번호 입력
+- 자동 포커스 이동
+- 접근성: `aria-label` 및 입력 완료 알림
+
+#### Pin Input (핀 입력)
+- 숫자 핀 입력
+- 자동 포커스 이동
+- 접근성: `aria-label` 및 입력 완료 알림
+
+#### Stepper (스테퍼)
+- 단계별 프로세스 표시
+- `StepperList`, `StepperItem`, `StepperContent`로 구성
+- 접근성: `aria-current` 및 진행 상태 표시
+
+#### Spinner (스피너)
+- 로딩 인디케이터
+- 크기 및 색상 변형 지원
+- 접근성: `aria-label` 및 `aria-busy` 사용
+
+#### Empty (빈 상태)
+- 데이터가 없을 때 표시
+- 아이콘, 제목, 설명, 액션 버튼 포함
+- 접근성: `aria-label` 사용
+
+#### Field (필드)
+- 폼 필드 래퍼 컴포넌트
+- 라벨, 에러 메시지, 힌트 통합
+- 접근성: `aria-describedby` 및 `aria-invalid` 사용
+
+#### Input Group (입력 그룹)
+- 여러 입력을 그룹화
+- 접두사/접미사 아이콘 지원
+- 접근성: `aria-label` 및 그룹 라벨
+
+#### Item (아이템)
+- 리스트 아이템 컴포넌트
+- 선택 가능한 아이템 패턴
+- 접근성: `role="option"` 및 `aria-selected` 사용
+
+#### Kbd (키보드)
+- 키보드 단축키 표시
+- 시각적 키 표시
+- 접근성: `kbd` 태그 사용
+
+#### Native Select (네이티브 셀렉트)
+- 네이티브 HTML select 요소
+- 접근성 향상을 위한 래퍼
+- 접근성: `aria-label` 및 키보드 네비게이션
+
+#### Typography (타이포그래피)
+- 텍스트 스타일 컴포넌트
+- 제목, 본문, 강조 등 다양한 스타일
+- 시맨틱 HTML 태그 사용
+
+### 컴포넌트 작성 가이드라인
+
+#### Props 인터페이스
+- 모든 컴포넌트는 명확한 prop 타입 정의
+- 필수 props와 선택적 props 구분
+- 기본값은 `defaultProps` 또는 기본 매개변수로 제공
+- `className` prop은 항상 지원하여 스타일 확장 가능
+
+#### 스타일링
+- CSS Modules 또는 Tailwind CSS 사용 권장
+- 변수명은 `--` 접두사로 CSS 변수 사용
+- 다크 모드 지원을 위한 색상 변수 사용
+- 반응형 디자인 고려
+
+#### 접근성 (A11y)
+- 모든 인터랙티브 요소는 키보드 접근 가능
+- ARIA 속성 적절히 사용
+- 포커스 관리 및 포커스 트랩 구현
+- 스크린 리더 테스트 권장
+
+#### 성능
+- 불필요한 리렌더링 방지 (`React.memo` 활용)
+- 큰 리스트는 가상화 고려
+- 이미지 및 아이콘은 lazy loading
+- 코드 스플리팅 고려
+
+#### 테스트
+- 각 컴포넌트는 단위 테스트 작성
+- 사용자 상호작용 테스트 (React Testing Library)
+- 접근성 테스트 (jest-axe)
+- 스냅샷 테스트는 신중하게 사용
+
+#### 문서화
+- 각 컴포넌트 상단에 JSDoc 주석
+- Props 설명 및 사용 예제 포함
+- Storybook 또는 유사한 도구 사용 권장
+- 한국어 주석 및 문서 작성
+
+### 컴포넌트 사용 예시
+
+```jsx
+// Button 컴포넌트 사용
+import { Button } from '@/components/ui/button'
+
+function MyComponent() {
+  return (
+    <Button variant="default" size="lg" onClick={handleClick}>
+      클릭하세요
+    </Button>
+  )
+}
+
+// Form 컴포넌트 사용
+import { Form, FormField, FormItem, FormLabel, FormControl } from '@/components/ui/form'
+
+function MyForm() {
+  return (
+    <Form>
+      <FormField name="email">
+        <FormItem>
+          <FormLabel>이메일</FormLabel>
+          <FormControl>
+            <Input type="email" />
+          </FormControl>
+        </FormItem>
+      </FormField>
+    </Form>
+  )
+}
+```
+
+### 컴포넌트 확장 패턴
+- 기존 컴포넌트를 확장할 때는 composition 패턴 사용
+- `asChild` prop으로 렌더링 요소 변경 가능하게 설계
+- variant와 size는 확장 가능하도록 설계
+- 커스텀 스타일은 `className` prop으로 주입
+
